@@ -1028,6 +1028,10 @@ header + .data-header{margin-top:60px;}
 .law-result{display:none;}
 .law-search-content.is-result .law-result,
 .law-search-content.is-empty .law-empty{display:flex;}
+/* 결과 화면 유형2 : .law-search-content.is-type2 일 때 .law-result.st-type2 만 노출 */
+.law-search-content.is-result .law-result.st-type2,
+.law-search-content.is-result.is-type2 .law-result:not(.st-type2){display:none;}
+.law-search-content.is-result.is-type2 .law-result.st-type2{display:flex;}
 .law-search-content.is-result .guide-box.st-law,
 .law-search-content.is-empty .guide-box.st-law,
 .law-search-content.is-result .law-search-box > .tit,
@@ -1059,7 +1063,8 @@ header + .data-header{margin-top:60px;}
 .law-search-content.is-result{overflow:hidden;}
 .law-search-content.is-result .law-search-inner{flex:1;min-height:0;padding:24px 0 0;}
 .law-search-content.is-result .law-search-area{flex:1;min-height:0;}
-.law-search-content.is-result .law-result{flex:1;min-height:0;align-items:stretch;}
+.law-search-content.is-result .law-result{flex:1;min-height:0;}
+.law-search-content.is-result .law-result-panel.on{flex:1;min-height:0;align-items:stretch;}
 .law-search-content.is-result .law-result-list,
 .law-search-content.is-result .law-result-current{overflow-y:auto;padding:0 8px 24px 0;}
 .law-search-content.is-result .law-result .law-card{flex-shrink:0;}
@@ -1095,7 +1100,18 @@ header + .data-header{margin-top:60px;}
 .law-search-guide .btn-guide:hover{background:#F4F6F9;}
 
 /* 검색 결과 */
-.law-result{align-items:flex-start;gap:24px;}
+.law-result{flex-direction:column;gap:16px;}
+/* 검색 결과 : 상단 법령명 탭 (선택한 법령의 결과만 노출) */
+.law-result-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+.law-result-tabs .btn-law-tab{min-width:120px;height:40px;padding:0 20px;background:#fff;border:1px solid #B4C4D6;border-radius:6px;font-size:16px;font-weight:600;line-height:1.5;color:#1E2124;}
+.law-result-tabs .btn-law-tab:hover{border-color:#246BEB;color:#246BEB;}
+.law-result-tabs .btn-law-tab.on{background:#EFF5FF;border:2px solid #246BEB;color:#246BEB;}
+/* 검색 결과 : 검색기준일 */
+.law-result-date{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;background:#EFF5FF;border:1px solid #B8CCF2;border-radius:8px;font-size:16px;font-weight:500;line-height:1.5;color:#1D56BC;}
+.law-result-date .badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;background:#246BEB;border-radius:5px;font-size:14px;font-weight:700;color:#fff;}
+.law-result-date .date{font-size:16px;font-weight:700;color:#1D56BC;}
+.law-result-panel{display:none;gap:24px;}
+.law-result-panel.on{display:flex;align-items:flex-start;}
 .law-result-list{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px;}
 .law-result-current{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px;}
 .law-card{display:flex;flex-direction:column;background:#F4F6F9;border:1px solid #B4C4D6;border-radius:10px;box-shadow:0 4px 2px rgba(198,210,226,0.2);}
@@ -1105,14 +1121,14 @@ header + .data-header{margin-top:60px;}
 .law-card-date{margin:24px 24px 0;padding-bottom:32px;border-bottom:1px solid #B4C4D6;text-align:center;}
 .law-card-date .date{font-size:18px;font-weight:600;line-height:1.5;color:#1E2124;}
 .law-card-date .num{font-size:15px;line-height:1.5;color:#6D7882;}
-.law-card-date .notice{margin-top:16px;font-size:13px;line-height:1.5;color:#D50136;}
+.law-card-date .notice{margin-top:16px;font-size:14px;line-height:1.5;color:#D50136;}
 .law-card-body{display:flex;flex-direction:column;gap:24px;padding:24px;}
 .law-article{display:flex;flex-direction:column;gap:16px;}
 .law-article .tit{font-size:18px;font-weight:600;line-height:1.5;color:#1E2124;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .law-article .txt{font-size:16px;line-height:1.7;color:#6D7882;}
 .law-result-list .law-article .txt{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;}
 .law-card-links{display:flex;align-items:center;gap:4px;margin-top:-8px;}
-.law-card-links .btn-law-more{padding:6px;font-size:14px;font-weight:700;line-height:1.5;color:#1D56BC;border-radius:4px;}
+.law-card-links .btn-law-more{padding:6px;font-size:15px;font-weight:700;line-height:1.5;color:#1D56BC;border-radius:4px;}
 .law-card-links .btn-law-more:first-child{padding-left:0;}
 .law-card-links .btn-law-more:hover,
 .law-card-links .btn-law-more.on{text-decoration:underline;text-underline-position:under;}
@@ -1124,8 +1140,30 @@ header + .data-header{margin-top:60px;}
 .law-card.st-current .law-card-date{padding-bottom:24px;}
 .law-card.st-current .law-card-body{gap:32px;padding:24px 40px 40px;}
 
+/* 검색 결과 유형2 : 현행 조문 카드 1개, 영역별 스크롤 없이 화면 전체 스크롤 */
+.law-search-content.is-result.is-type2{overflow-y:auto;}
+.law-search-content.is-result.is-type2 .law-search-inner,
+.law-search-content.is-result.is-type2 .law-search-area,
+.law-search-content.is-result.is-type2 .law-result{flex:none;}
+.law-search-content.is-result.is-type2 .law-search-inner{padding-bottom:80px;}
+.law-compare{display:flex;flex-direction:column;gap:20px;}
+.law-compare .law-article .txt p + p{margin-top:4px;}
+.law-compare .law-article .txt .para{padding-left:1.2em;text-indent:-1.2em;}   /* ①②… 내어쓰기 */
+.law-compare .law-article .txt .item{padding-left:1em;}                       /* 1. 2. … 호 들여쓰기 */
+.law-article-notice{font-size:14px;line-height:1.6;color:#1D56BC;}             /* [주의!] */
+.law-article-history{font-size:14px;line-height:1.6;color:#8A949E;}            /* [전문개정 …] */
+
 /* 약칭 가이드 팝업 */
 .law-abbr-info{padding:32px 24px;background:#EFF5FF;border-radius:8px;font-size:16px;line-height:1.7;color:#1E2124;}
+.law-abbr-search{display:flex;justify-content:flex-end;margin-top:24px;}
+.law-abbr-search .input-search{width:240px;}
+.law-abbr-search .input-search input{min-width:0;padding:0 0 0 12px;font-size:15px;}
+.law-abbr-search .input-search .btn-search{flex-shrink:0;width:44px;margin-right:4px;}
+.law-abbr-search + .law-abbr-table{margin-top:12px;}
 .law-abbr-table{margin-top:40px;}
+.law-abbr-table table tbody tr:not(.abbr-no-data){cursor:pointer;}
+.law-abbr-table table tbody tr:not(.abbr-no-data):hover td{background:#EFF5FF;}
+.law-abbr-table .btn-abbr-select{display:block;width:100%;text-align:left;font-size:inherit;color:inherit;}
+.law-abbr-table .no-data{height:120px;}
 .law-abbr-table table tbody td{height:56px;}
 .law-abbr-table table td.al-l{text-align:left;}

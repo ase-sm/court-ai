@@ -67,6 +67,19 @@
 
                   <!-- 검색 결과 -->
                   <div class="law-result">
+                    <!-- 검색한 법령명 탭 : 선택한 법령의 결과만 하단에 노출 -->
+                    <div class="law-result-tabs" role="tablist" aria-label="검색한 법령">
+                      <button type="button" class="btn-law-tab on" role="tab" id="lawTab1" aria-controls="lawPanel1" aria-selected="true">마약 64조 1호</button>
+                      <button type="button" class="btn-law-tab" role="tab" id="lawTab2" aria-controls="lawPanel2" aria-selected="false" tabindex="-1">도교 45조 1항</button>
+                      <button type="button" class="btn-law-tab" role="tab" id="lawTab3" aria-controls="lawPanel3" aria-selected="false" tabindex="-1">수의사법 18조</button>
+                    </div>
+                    <!-- // 검색한 법령명 탭 -->
+
+                    <!-- 검색기준일 -->
+                    <p class="law-result-date"><span class="badge">검색결과</span>검색기준일: <strong class="date">22. 11. 11.</strong></p>
+
+                    <!-- 법령 1 : 마약 64조 1호 -->
+                    <div class="law-result-panel on" role="tabpanel" id="lawPanel1" aria-labelledby="lawTab1">
                     <!-- 검색기준일 조문 목록 -->
                     <div class="law-result-list">
                       <article class="law-card">
@@ -259,8 +272,259 @@
                       </article>
                     </div>
                     <!-- // 현행 조문 -->
+                    </div>
+                    <!-- // 법령 1 -->
+
+                    <!-- 법령 2 : 도교 45조 1항 -->
+                    <div class="law-result-panel" role="tabpanel" id="lawPanel2" aria-labelledby="lawTab2">
+                    <div class="law-result-list">
+                      <article class="law-card">
+                        <div class="law-card-head">
+                          <strong class="tit">도로교통법 45조 1항</strong>
+                          <div class="tags"><a href="javascript:void(0);" class="tag-doc st-navy">법령전문</a></div>
+                        </div>
+                        <div class="law-card-date">
+                          <p class="date">검색기준일당시 (일부개정, 시행일: 22. 01. 13)</p>
+                          <p class="num">(2021. 1. 12. 법률 제17891호)</p>
+                        </div>
+                        <div class="law-card-body">
+                          <div class="law-article">
+                            <h3 class="tit">제45조(과로한 때 등의 운전 금지)</h3>
+                            <p class="txt">자동차등(개인형 이동장치는 제외한다) 또는 노면전차의 운전자는 제44조에 따른 술에 취한 상태 외에 과로, 질병 또는 약물(마약, 대마 및 향정신성의약품과 그 밖에 행정안전부령으로 정하는 것을 말한다)의 영향과 그 밖의 사유로 정상적으로 운전하지 못할 우려가 있는 상태에서 자동차등 또는 노면전차를 운전하여서는 아니 된다.</p>
+                          </div>
+                          <div class="law-card-links">
+                            <button type="button" class="btn-law-more" data-extra="addenda" aria-expanded="false">[ 부칙 ]</button>
+                            <button type="button" class="btn-law-more" data-extra="reason" aria-expanded="false">[ 재개정 이유 ]</button>
+                          </div>
+                          <div class="law-card-extra" data-extra="addenda">
+                            <h4 class="tit">부칙 &lt;제17891호&gt;</h4>
+                            <div class="txt">
+                              <p>제1조(시행일) 이 법은 공포 후 6개월이 경과한 날부터 시행한다.</p>
+                            </div>
+                          </div>
+                          <div class="law-card-extra" data-extra="reason">
+                            <h4 class="tit">일부개정</h4>
+                            <div class="txt">
+                              <p>◇ 개정이유</p>
+                              <p>현행 제도의 운영상 나타난 일부 미비점을 개선ㆍ보완하려는 것임.</p>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                    <div class="law-result-current">
+                      <article class="law-card st-current">
+                        <div class="law-card-head">
+                          <strong class="tit">도로교통법 45조 1항</strong>
+                          <div class="tags">
+                            <a href="javascript:void(0);" class="tag-doc st-red">조문정보</a>
+                            <a href="javascript:void(0);" class="tag-doc st-blue">법령전체</a>
+                          </div>
+                        </div>
+                        <div class="law-card-date">
+                          <p class="date">현행 (일부개정, 시행일: 24. 08. 01)</p>
+                          <p class="num">(2024. 1. 30. 법률 제20108호)</p>
+                        </div>
+                        <div class="law-card-body">
+                          <div class="law-article">
+                            <h3 class="tit">제45조(과로한 때 등의 운전 금지)</h3>
+                            <p class="txt">자동차등(개인형 이동장치는 제외한다) 또는 노면전차의 운전자는 제44조에 따른 술에 취한 상태 외에 과로, 질병 또는 약물(마약, 대마 및 향정신성의약품과 그 밖에 행정안전부령으로 정하는 것을 말한다)의 영향과 그 밖의 사유로 정상적으로 운전하지 못할 우려가 있는 상태에서 자동차등 또는 노면전차를 운전하여서는 아니 된다.</p>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                    </div>
+                    <!-- // 법령 2 -->
+
+                    <!-- 법령 3 : 수의사법 18조 -->
+                    <div class="law-result-panel" role="tabpanel" id="lawPanel3" aria-labelledby="lawTab3">
+                    <div class="law-result-list">
+                      <article class="law-card">
+                        <div class="law-card-head">
+                          <strong class="tit">수의사법 18조</strong>
+                          <div class="tags"><a href="javascript:void(0);" class="tag-doc st-navy">법령전문</a></div>
+                        </div>
+                        <div class="law-card-date">
+                          <p class="date">검색기준일당시 (일부개정, 시행일: 21. 02. 12)</p>
+                          <p class="num">(2020. 2. 11. 법률 제16982호)</p>
+                        </div>
+                        <div class="law-card-body">
+                          <div class="law-article">
+                            <h3 class="tit">제18조(휴업ㆍ폐업의 신고)</h3>
+                            <p class="txt">동물병원 개설자가 동물진료업을 휴업하거나 폐업한 경우에는 지체 없이 관할 시장ㆍ군수에게 신고하여야 한다. 다만, 30일 이내의 휴업인 경우에는 그러하지 아니하다.</p>
+                          </div>
+                          <div class="law-card-links">
+                            <button type="button" class="btn-law-more" data-extra="addenda" aria-expanded="false">[ 부칙 ]</button>
+                            <button type="button" class="btn-law-more" data-extra="reason" aria-expanded="false">[ 재개정 이유 ]</button>
+                          </div>
+                          <div class="law-card-extra" data-extra="addenda">
+                            <h4 class="tit">부칙 &lt;제16982호&gt;</h4>
+                            <div class="txt">
+                              <p>제1조(시행일) 이 법은 공포 후 6개월이 경과한 날부터 시행한다.</p>
+                            </div>
+                          </div>
+                          <div class="law-card-extra" data-extra="reason">
+                            <h4 class="tit">일부개정</h4>
+                            <div class="txt">
+                              <p>◇ 개정이유</p>
+                              <p>현행 제도의 운영상 나타난 일부 미비점을 개선ㆍ보완하려는 것임.</p>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                    <div class="law-result-current">
+                      <article class="law-card st-current">
+                        <div class="law-card-head">
+                          <strong class="tit">수의사법 18조</strong>
+                          <div class="tags">
+                            <a href="javascript:void(0);" class="tag-doc st-red">조문정보</a>
+                            <a href="javascript:void(0);" class="tag-doc st-blue">법령전체</a>
+                          </div>
+                        </div>
+                        <div class="law-card-date">
+                          <p class="date">현행 (일부개정, 시행일: 23. 06. 20)</p>
+                          <p class="num">(2022. 6. 10. 법률 제18891호)</p>
+                        </div>
+                        <div class="law-card-body">
+                          <div class="law-article">
+                            <h3 class="tit">제18조(휴업ㆍ폐업의 신고)</h3>
+                            <p class="txt">동물병원 개설자가 동물진료업을 휴업하거나 폐업한 경우에는 지체 없이 관할 시장ㆍ군수에게 신고하여야 한다. 다만, 30일 이내의 휴업인 경우에는 그러하지 아니하다.</p>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                    </div>
+                    <!-- // 법령 3 -->
                   </div>
                   <!-- // 검색 결과 -->
+
+                  <!-- 검색 결과 : 유형2 (검색 기록 '도로교통법 45조 1항' 클릭 시 노출) : 현행 조문 카드 1개 -->
+                  <div class="law-result st-type2">
+                    <div class="law-compare">
+                      <article class="law-card st-current">
+                        <div class="law-card-head">
+                          <strong class="tit">도로교통법 제45조 제1항</strong>
+                          <div class="tags">
+                            <a href="javascript:void(0);" class="tag-doc st-red">조문정보</a>
+                            <a href="javascript:void(0);" class="tag-doc st-blue">법령전체</a>
+                          </div>
+                        </div>
+                        <div class="law-card-date">
+                          <p class="date">현행 (일부개정, 시행일: 26. 04. 02.)</p>
+                          <p class="num">(2025. 12. 30. 법률 제21246호)</p>
+                        </div>
+                        <div class="law-card-body">
+                          <div class="law-article">
+                            <h3 class="tit">제45조(과로한 때 등의 운전 금지)</h3>
+                            <div class="txt">
+                              <p class="para">① 자동차등(개인형 이동장치는 제외한다. 이하 이 조에서 같다) 또는 노면전차의 운전자는 제44조에 따른 술에 취한 상태 외에 과로, 질병 또는 약물의 영향과 그 밖의 사유로 정상적으로 운전하지 못할 우려가 있는 상태에서 자동차등 또는 노면전차를 운전하여서는 아니 된다. &lt;개정 2025.12.30&gt;</p>
+                            </div>
+                            <p class="law-article-notice">[주의!] 이전 개정법령(2025. 4. 1. 법률 제20864호)이 시행되기 전 재차 개정이 이루어진 조문입니다.</p>
+                            <p class="law-article-history">[전문개정 2011.6.8]</p>
+                          </div>
+                          <div class="law-card-links">
+                            <button type="button" class="btn-law-more" data-extra="addenda" aria-expanded="false">[ 부칙 ]</button>
+                            <button type="button" class="btn-law-more" data-extra="reason" aria-expanded="false">[ 제개정 이유 ]</button>
+                          </div>
+                          <div class="law-card-extra" data-extra="addenda">
+                            <h4 class="tit">부칙 &lt;제21246호,2025.12.30&gt;</h4>
+                            <div class="txt">
+                              <p>제1조(시행일) 이 법은 공포 후 6개월이 경과한 날부터 시행한다.</p>
+                            </div>
+                          </div>
+                          <div class="law-card-extra" data-extra="reason">
+                            <h4 class="tit">일부개정</h4>
+                            <div class="txt">
+                              <p>◇ 개정이유</p>
+                              <p>제개정 이유 내용이 노출됩니다.</p>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                      <article class="law-card st-current">
+                        <div class="law-card-head">
+                          <strong class="tit">도로교통법 제45조 제1항</strong>
+                          <div class="tags">
+                            <a href="javascript:void(0);" class="tag-doc st-red">조문정보</a>
+                            <a href="javascript:void(0);" class="tag-doc st-blue">법령전체</a>
+                          </div>
+                        </div>
+                        <div class="law-card-date">
+                          <p class="date">현행 (일부개정, 시행일: 26. 04. 02.)</p>
+                          <p class="num">(2025. 12. 30. 법률 제21246호)</p>
+                        </div>
+                        <div class="law-card-body">
+                          <div class="law-article">
+                            <h3 class="tit">제45조(과로한 때 등의 운전 금지)</h3>
+                            <div class="txt">
+                              <p class="para">① 자동차등(개인형 이동장치는 제외한다. 이하 이 조에서 같다) 또는 노면전차의 운전자는 제44조에 따른 술에 취한 상태 외에 과로, 질병 또는 약물의 영향과 그 밖의 사유로 정상적으로 운전하지 못할 우려가 있는 상태에서 자동차등 또는 노면전차를 운전하여서는 아니 된다. &lt;개정 2025.12.30&gt;</p>
+                            </div>
+                            <p class="law-article-notice">[주의!] 이전 개정법령(2025. 4. 1. 법률 제20864호)이 시행되기 전 재차 개정이 이루어진 조문입니다.</p>
+                            <p class="law-article-history">[전문개정 2011.6.8]</p>
+                          </div>
+                          <div class="law-card-links">
+                            <button type="button" class="btn-law-more" data-extra="addenda" aria-expanded="false">[ 부칙 ]</button>
+                            <button type="button" class="btn-law-more" data-extra="reason" aria-expanded="false">[ 제개정 이유 ]</button>
+                          </div>
+                          <div class="law-card-extra" data-extra="addenda">
+                            <h4 class="tit">부칙 &lt;제21246호,2025.12.30&gt;</h4>
+                            <div class="txt">
+                              <p>제1조(시행일) 이 법은 공포 후 6개월이 경과한 날부터 시행한다.</p>
+                            </div>
+                          </div>
+                          <div class="law-card-extra" data-extra="reason">
+                            <h4 class="tit">일부개정</h4>
+                            <div class="txt">
+                              <p>◇ 개정이유</p>
+                              <p>제개정 이유 내용이 노출됩니다.</p>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                      <article class="law-card st-current">
+                        <div class="law-card-head">
+                          <strong class="tit">도로교통법 제45조 제1항</strong>
+                          <div class="tags">
+                            <a href="javascript:void(0);" class="tag-doc st-red">조문정보</a>
+                            <a href="javascript:void(0);" class="tag-doc st-blue">법령전체</a>
+                          </div>
+                        </div>
+                        <div class="law-card-date">
+                          <p class="date">현행 (일부개정, 시행일: 26. 04. 02.)</p>
+                          <p class="num">(2025. 12. 30. 법률 제21246호)</p>
+                        </div>
+                        <div class="law-card-body">
+                          <div class="law-article">
+                            <h3 class="tit">제45조(과로한 때 등의 운전 금지)</h3>
+                            <div class="txt">
+                              <p class="para">① 자동차등(개인형 이동장치는 제외한다. 이하 이 조에서 같다) 또는 노면전차의 운전자는 제44조에 따른 술에 취한 상태 외에 과로, 질병 또는 약물의 영향과 그 밖의 사유로 정상적으로 운전하지 못할 우려가 있는 상태에서 자동차등 또는 노면전차를 운전하여서는 아니 된다. &lt;개정 2025.12.30&gt;</p>
+                            </div>
+                            <p class="law-article-notice">[주의!] 이전 개정법령(2025. 4. 1. 법률 제20864호)이 시행되기 전 재차 개정이 이루어진 조문입니다.</p>
+                            <p class="law-article-history">[전문개정 2011.6.8]</p>
+                          </div>
+                          <div class="law-card-links">
+                            <button type="button" class="btn-law-more" data-extra="addenda" aria-expanded="false">[ 부칙 ]</button>
+                            <button type="button" class="btn-law-more" data-extra="reason" aria-expanded="false">[ 제개정 이유 ]</button>
+                          </div>
+                          <div class="law-card-extra" data-extra="addenda">
+                            <h4 class="tit">부칙 &lt;제21246호,2025.12.30&gt;</h4>
+                            <div class="txt">
+                              <p>제1조(시행일) 이 법은 공포 후 6개월이 경과한 날부터 시행한다.</p>
+                            </div>
+                          </div>
+                          <div class="law-card-extra" data-extra="reason">
+                            <h4 class="tit">일부개정</h4>
+                            <div class="txt">
+                              <p>◇ 개정이유</p>
+                              <p>제개정 이유 내용이 노출됩니다.</p>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                  <!-- // 검색 결과 : 유형2 -->
 
                   <!-- 검색 가이드 안내 -->
                   <div class="law-search-guide">
@@ -322,9 +586,17 @@
             <p>효율적인 법령 조회를 위하여 정식 법령명 외에 공식 약칭 및 실무 통용 명칭을 통한 통합 검색을 지원합니다.</p>
             <p>하단의 명칭 대조표를 확인하시어 신속한 검색 업무에 활용하시기 바랍니다.</p>
           </div>
+          <div class="law-abbr-search">
+            <div class="input-search">
+              <input type="text" id="lawAbbrKeyword" placeholder="법령명, 약칭 검색" title="법령명, 약칭 검색" autocomplete="off"
+                    onfocus="this.closest('.input-search').classList.add('focus')"
+                    onblur="this.closest('.input-search').classList.remove('focus')">
+              <button type="button" class="btn-search"><span class="hidden">검색</span></button>
+            </div>
+          </div>
           <div class="data-type1 law-abbr-table">
             <table>
-              <caption>법령명 약칭 대조표</caption>
+              <caption>법령명 약칭 대조표 (행을 선택하면 법령명이 검색창에 입력됩니다)</caption>
               <colgroup>
                 <col style="width:auto;">
                 <col style="width:240px;">
@@ -338,11 +610,12 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td class="al-l">형법</td><td>-</td><td>형법</td></tr>
-                <tr><td class="al-l">형사소송법</td><td>-</td><td>형소법</td></tr>
-                <tr><td class="al-l">특정경제범죄 가중처벌 등에 관한 법률</td><td>특정경제범죄법</td><td>특경법</td></tr>
-                <tr><td class="al-l">아동·청소년의 성보호에 관한 법률</td><td>청소년성보호법</td><td>아청법</td></tr>
-                <tr><td class="al-l">도로교통법</td><td>-</td><td>도교법</td></tr>
+                <tr><td class="al-l"><button type="button" class="btn-abbr-select">형법</button></td><td>-</td><td>형법</td></tr>
+                <tr><td class="al-l"><button type="button" class="btn-abbr-select">형사소송법</button></td><td>-</td><td>형소법</td></tr>
+                <tr><td class="al-l"><button type="button" class="btn-abbr-select">특정경제범죄 가중처벌 등에 관한 법률</button></td><td>특정경제범죄법</td><td>특경법</td></tr>
+                <tr><td class="al-l"><button type="button" class="btn-abbr-select">아동·청소년의 성보호에 관한 법률</button></td><td>청소년성보호법</td><td>아청법</td></tr>
+                <tr><td class="al-l"><button type="button" class="btn-abbr-select">도로교통법</button></td><td>-</td><td>도교법</td></tr>
+                <tr class="abbr-no-data no-hover" style="display:none;"><td colspan="3"><p class="no-data">검색 결과가 없습니다.</p></td></tr>
               </tbody>
             </table>
           </div>
@@ -362,8 +635,7 @@
         </div>
         <div class="pop-footer">
           <div class="btn-wrap">
-            <button type="button" class="btn-popup st-blue-line" onclick="popClose('#popLawAbbr')">취소</button>
-            <button type="button" class="btn-popup st-blue" onclick="popClose('#popLawAbbr')">저장</button>
+            <button type="button" class="btn-popup st-blue" onclick="popClose('#popLawAbbr')">닫기</button>
           </div>
         </div>
       </div>
@@ -423,20 +695,25 @@
     $list.prepend($li);
   }
 
-  function search(keyword){
+  // type : 결과 화면 유형 (생략 시 1, 2면 .law-result.st-type2 노출 - 사이드바 검색 기록의 data-law-type)
+  function search(keyword, type){
     keyword = $.trim(keyword);
     if (!keyword) {
       customAlert('법령명·약칭·조문을 입력해주세요.', 'alert');
       $input.trigger('focus');
       return;
     }
-    addHistory(keyword);
+    if (!type) addHistory(keyword);
 
-    if (keyword.indexOf(RESULT_SAMPLE_KEYWORD) > -1) {
+    if (type || keyword.indexOf(RESULT_SAMPLE_KEYWORD) > -1) {
       $input.val(keyword);
       // 펼쳐둔 부칙·재개정 이유는 접기
       $('.law-card-extra').removeClass('on');
       $('.btn-law-more').removeClass('on').attr('aria-expanded', 'false');
+      // 유형별 결과 화면 노출(.is-type2) + 첫번째 탭 선택
+      $content.toggleClass('is-type2', type == 2);
+      var $result = type == 2 ? $('.law-result.st-type2') : $('.law-result').not('.st-type2');
+      selectLawTab($result.find('.btn-law-tab').eq(0));
       setState('is-result');
     } else {
       $('.law-empty .keyword').text('“' + keyword + '”');
@@ -460,6 +737,26 @@
     search($input.val());
   });
 
+  // 상단 법령명 탭 : 선택한 법령의 결과 패널만 노출 (좌/우 영역은 각각 스크롤)
+  var $tabs = $('.law-result-tabs .btn-law-tab');
+  function selectLawTab($tab, focus){
+    if (!$tab.length) return; // 유형2는 탭 없음
+    $tabs.removeClass('on').attr({'aria-selected': 'false', tabindex: '-1'});
+    $tab.addClass('on').attr({'aria-selected': 'true', tabindex: '0'});
+    $('.law-result-panel').removeClass('on');
+    $('#' + $tab.attr('aria-controls')).addClass('on').find('.law-result-list, .law-result-current').scrollTop(0);
+    if (focus) $tab.trigger('focus');
+  }
+  $tabs.on('click', function(){ selectLawTab($(this)); });
+  $tabs.on('keydown', function(e){
+    var idx = $tabs.index(this), next = null;
+    if (e.key === 'ArrowRight') next = (idx + 1) % $tabs.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + $tabs.length) % $tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = $tabs.length - 1;
+    if (next !== null) { e.preventDefault(); selectLawTab($tabs.eq(next), true); }
+  });
+
   // 부칙 / 재개정 이유 펼치기
   $(document).on('click', '.btn-law-more', function(){
     var $card = $(this).closest('.law-card');
@@ -476,7 +773,34 @@
   });
   $(document).on('click', '.sidebar .chat-history-wrap .menu-list > li > a', function(e){
     e.preventDefault();
-    search($(this).text());
+    search($(this).text(), $(this).data('law-type'));
+  });
+
+  // 약칭 가이드 팝업 : 법령명·약칭 검색 (대조표 필터링)
+  var $abbrKeyword = $('#lawAbbrKeyword');
+  function filterAbbr(){
+    var keyword = $.trim($abbrKeyword.val()).replace(/\s/g, '');
+    var $rows = $('#popLawAbbr .law-abbr-table tbody tr').not('.abbr-no-data');
+    var count = 0;
+    $rows.each(function(){
+      var text = $(this).text().replace(/\s/g, '');
+      var match = !keyword || text.indexOf(keyword) > -1;
+      $(this).toggle(match);
+      if (match) count++;
+    });
+    $('#popLawAbbr .abbr-no-data').toggle(count === 0);
+  }
+  $abbrKeyword.on('input', filterAbbr);
+  $(document).on('click', '.btn-guide', function(){ $abbrKeyword.val(''); filterAbbr(); });
+  $abbrKeyword.on('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); filterAbbr(); } });
+  $('#popLawAbbr .law-abbr-search .btn-search').on('click', filterAbbr);
+
+  // 약칭 가이드 팝업 : 행 선택 시 법령명을 검색창에 입력하고 팝업 닫기
+  $('#popLawAbbr').on('click', '.law-abbr-table tbody tr:not(.abbr-no-data)', function(){
+    $input.val($.trim($(this).find('.btn-abbr-select').text()));
+    syncPlaceholder();
+    popClose('#popLawAbbr');
+    setTimeout(function(){ $input.trigger('focus'); }, 0);
   });
 
 
