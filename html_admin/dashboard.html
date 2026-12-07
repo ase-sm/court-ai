@@ -36,6 +36,13 @@
                 <div class="base-time"><b>데이터 기준 시각 :</b><em>2025-10-3 10:30:11</em>
                   <button type="button" class="btn-reset" title="새로고침"></button>
                 </div>
+                <div class="exclude-weekends">
+                  <label for="exceptWeekend" class="label">주말제외</label>
+                  <div class="input-choice">
+                    <input id="exceptWeekend" type="checkbox">
+                    <i></i>
+                  </div>
+                </div>
               </div>
               <script>
                 $(document).on('click', '.dash-tab [role=tab]', function() {

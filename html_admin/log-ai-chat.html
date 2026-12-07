@@ -39,11 +39,18 @@
                             <input type="text" id="member" placeholder="검색어를 입력해주세요." style="width:215px">
                             <button type="button" class="btn-md st-navy-blue" onclick="popOpen('#memberSearch');"><span>회원검색</span></button>
                           </div>
-                          <span class="label">응답 상태</span>
+                          <label class="label">응답 상태</label>
                           <div class="select-ui" id="status"></div>
+                          
+                          <label class="label" for="exceptWeekend">주말제외</label>
+                          <div class="input-choice">
+                            <input id="exceptWeekend" type="checkbox">
+                            <i></i>
+                          </div>
+
                       </div>
                       <div class="row">
-                          <label for="date">기간선택</label>
+                          <label for="date" class="label">기간선택</label>
                           <div class="input-date">
                               <input type="text" id="date" class="datepicker auto start-date" placeholder="YYYY.MM.DD" title="시작일">
                               <span class="dash">-</span>
