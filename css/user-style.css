@@ -1103,9 +1103,13 @@ header + .data-header{margin-top:60px;}
 .law-result{flex-direction:column;gap:16px;}
 /* 검색 결과 : 상단 법령명 탭 (선택한 법령의 결과만 노출) */
 .law-result-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+/* 결과 없음 화면 : 검색창 위 법령명 탭 */
+.law-result-tabs.st-empty{display:none;}
+.law-search-content.is-empty .law-result-tabs.st-empty{display:flex;}
+.law-search-content.is-empty .law-search-inner{padding-top:24px;}
 .law-result-tabs .btn-law-tab{min-width:120px;height:40px;padding:0 20px;background:#fff;border:1px solid #B4C4D6;border-radius:6px;font-size:16px;font-weight:600;line-height:1.5;color:#1E2124;}
 .law-result-tabs .btn-law-tab:hover{border-color:#246BEB;color:#246BEB;}
-.law-result-tabs .btn-law-tab.on{background:#EFF5FF;border:2px solid #246BEB;color:#246BEB;}
+.law-result-tabs .btn-law-tab.on{background:#EFF5FF;border-color:#246BEB;box-shadow:inset 0 0 0 1px #246BEB;color:#246BEB;}
 /* 검색 결과 : 검색기준일 */
 .law-result-date{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;background:#EFF5FF;border:1px solid #B8CCF2;border-radius:8px;font-size:16px;font-weight:500;line-height:1.5;color:#1D56BC;}
 .law-result-date .badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;background:#246BEB;border-radius:5px;font-size:14px;font-weight:700;color:#fff;}

@@ -1357,6 +1357,12 @@
                 <div class="law-search-area">
                   <!-- 검색창 (검색 결과 화면에서는 돋보기 버튼 클릭 시 상단 레이어로 노출) -->
                   <div class="law-search-box" id="lawSearchLayer">
+                    <!-- 검색한 법령명 탭 (결과 없음 화면에서만 노출) -->
+                    <div class="law-result-tabs st-empty" role="tablist" aria-label="검색한 법령">
+                      <button type="button" class="btn-law-tab on" role="tab" aria-selected="true">마약 64조 1호</button>
+                      <button type="button" class="btn-law-tab" role="tab" aria-selected="false" tabindex="-1">도교 45조 1항</button>
+                      <button type="button" class="btn-law-tab" role="tab" aria-selected="false" tabindex="-1">수의사법 18조</button>
+                    </div>
                     <h2 class="tit">법령·조문 검색</h2>
                     <form class="law-search-input" action="javascript:void(0);" role="search">
                       <div class="input">
@@ -3390,7 +3396,7 @@ function issueAnswerEffect(){
 
   // 상단 법령명 탭 : 선택한 법령의 결과 패널만 노출 (좌/우 영역은 각각 스크롤)
   // 결과 화면(유형1/유형2)마다 탭이 따로 동작
-  var $tabs = $('#lawWrap .law-result-tabs .btn-law-tab');
+  var $tabs = $('#lawWrap .law-result .law-result-tabs .btn-law-tab');
   function selectLawTab($tab, focus){
     if (!$tab.length) return; // 유형2는 탭 없음
     var $result = $tab.closest('.law-result');
@@ -3409,6 +3415,12 @@ function issueAnswerEffect(){
     else if (e.key === 'Home') next = 0;
     else if (e.key === 'End') next = $tabs.length - 1;
     if (next !== null) { e.preventDefault(); selectLawTab($tabs.eq(next), true); }
+  });
+
+  // 결과 없음 화면 : 검색한 법령명 탭 선택 표시
+  $('.law-result-tabs.st-empty').on('click', '.btn-law-tab', function(){
+    $(this).addClass('on').attr({'aria-selected': 'true', tabindex: '0'})
+      .siblings('.btn-law-tab').removeClass('on').attr({'aria-selected': 'false', tabindex: '-1'});
   });
 
   // 부칙 / 재개정 이유 펼치기
