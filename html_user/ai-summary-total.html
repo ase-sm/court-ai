@@ -1392,7 +1392,15 @@
                     <!-- // 검색한 법령명 탭 -->
 
                     <!-- 검색기준일 -->
-                    <p class="law-result-date"><span class="badge">검색결과</span>검색기준일: <strong class="date">22. 11. 11.</strong></p>
+                    <div class="law-result-date">
+                      <p class="txt"><span class="badge">검색결과</span>검색기준일: <strong class="date">22. 11. 11.</strong></p>
+                      <!-- 체크 시 좌(검색기준일)/우(현행) 영역 스크롤 같이 이동 -->
+                      <span class="input-choice law-scroll-sync">
+                        <input type="checkbox" id="lawScrollSync">
+                        <i></i>
+                        <label for="lawScrollSync">좌우 스크롤 같이 이동</label>
+                      </span>
+                    </div>
 
                     <!-- 법령 1 : 마약 64조 1호 -->
                     <div class="law-result-panel on" role="tabpanel" id="lawPanel1" aria-labelledby="lawTab1">
@@ -3430,6 +3438,21 @@ function issueAnswerEffect(){
     var open = !$extra.hasClass('on');
     $extra.toggleClass('on', open);
     $(this).toggleClass('on', open).attr('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // 좌우 스크롤 같이 이동 (체크 시) : 스크롤 비율 기준으로 반대쪽 영역을 맞춤
+  var scrollLockEl = null; // 코드로 움직인 영역의 scroll 이벤트는 무시 (무한 반복 방지)
+  $('.law-result-list, .law-result-current').on('scroll', function(){
+    if (this === scrollLockEl) { scrollLockEl = null; return; }
+    if (!$('#lawScrollSync').is(':checked')) return;
+    var $self = $(this);
+    var target = $self.closest('.law-result-panel').find($self.hasClass('law-result-list') ? '.law-result-current' : '.law-result-list').get(0);
+    if (!target) return;
+    var max = this.scrollHeight - this.clientHeight;
+    var ratio = max > 0 ? this.scrollTop / max : 0;
+    var before = target.scrollTop;
+    target.scrollTop = Math.round(ratio * (target.scrollHeight - target.clientHeight));
+    if (target.scrollTop !== before) scrollLockEl = target;
   });
 
   // 사이드바 : 새 법령검색 / 검색 기록
