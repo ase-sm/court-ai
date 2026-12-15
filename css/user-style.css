@@ -1014,7 +1014,7 @@ header + .data-header{margin-top:60px;}
 .sidebar .gnb-nav .gnb > li .ico-gnb-law{background:url('../images/user/ico-gnb-law.svg') no-repeat 50% 50%;background-size:30px auto;}
 
 .law-search-content{display:flex;flex-direction:column;height:100%;overflow-x:hidden;overflow-y:auto;}
-.law-search-inner{display:flex;flex-direction:column;align-items:center;gap:40px;width:1200px;margin:0 auto;padding:48px 0 80px;}
+.law-search-inner{display:flex;flex-direction:column;align-items:center;gap:40px;width:1400px;margin:0 auto;padding:48px 0 80px;}
 .law-search-inner > .guide-box{width:928px;}
 .law-search-inner .guide-box + *{margin-top:0;}
 .law-search-area{display:flex;flex-direction:column;align-items:center;gap:48px;width:100%;}
@@ -1066,6 +1066,7 @@ header + .data-header{margin-top:60px;}
 .law-search-content.is-result .law-result{flex:1;min-height:0;}
 .law-search-content.is-result .law-result-panel.on{flex:1;min-height:0;align-items:stretch;}
 .law-search-content.is-result .law-result-list,
+.law-search-content.is-result .law-result-history,
 .law-search-content.is-result .law-result-current{overflow-y:auto;padding:0 8px 24px 0;}
 .law-search-content.is-result .law-result .law-card{flex-shrink:0;}
 
@@ -1111,22 +1112,60 @@ header + .data-header{margin-top:60px;}
 .law-result-tabs .btn-law-tab:hover{border-color:#246BEB;color:#246BEB;}
 .law-result-tabs .btn-law-tab.on{background:#EFF5FF;border-color:#246BEB;box-shadow:inset 0 0 0 1px #246BEB;color:#246BEB;}
 /* 검색 결과 : 검색기준일 */
-.law-result-date{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;background:#EFF5FF;border:1px solid #B8CCF2;border-radius:8px;font-size:16px;font-weight:500;line-height:1.5;color:#1D56BC;}
+.law-result-date{position:relative;z-index:10;display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:9px 16px;background:#EFF5FF;border:1px solid #B8CCF2;border-radius:8px;font-size:16px;font-weight:500;line-height:1.5;color:#1D56BC;}
 .law-result-date .badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;background:#246BEB;border-radius:5px;font-size:14px;font-weight:700;color:#fff;}
-.law-result-date .date{font-size:16px;font-weight:700;color:#1D56BC;}
+.law-result-date .date{font-size:15px;color:#000;}
 .law-result-date .txt{display:flex;align-items:center;gap:8px;}
-/* 좌우 스크롤 같이 이동 체크박스 : 검색기준일 바 오른쪽 */
-.law-result-date .law-scroll-sync{position:absolute;top:50%;right:16px;transform:translateY(-50%);}
-.law-result-date .law-scroll-sync label{font-size:15px;font-weight:500;color:#1E2124;cursor:pointer;}
+/* 검색기준일 바 오른쪽 : 좌우 스크롤 같이 이동 + 개정이력 선택 */
+.law-result-opts{position:absolute;top:50%;right:12px;transform:translateY(-50%);display:flex;align-items:center;gap:16px;}
+.law-result-opts .law-scroll-sync label{font-size:15px;font-weight:500;color:#1E2124;cursor:pointer;}
+.law-history-select{position:relative;}
+.btn-law-history{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 10px 0 12px;background:#fff;border:1px solid #246BEB;border-radius:6px;font-size:15px;font-weight:600;line-height:1.5;color:#1E2124;}
+.btn-law-history .count{display:inline-flex;align-items:center;height:22px;padding:0 8px;background:#EFF5FF;border-radius:4px;font-size:13px;font-weight:600;color:#246BEB;}
+.btn-law-history:after{content:'';display:block;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6L8 10.5L12 6' stroke='%2333363D' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 50% 50%;transition:transform .2s;}
+.btn-law-history[aria-expanded="true"]:after{transform:rotate(180deg);}
+.law-history-select.is-selected .btn-law-history .count{background:#246BEB;color:#fff;}
+.law-history-layer{display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:30;width:300px;padding:8px;background:#fff;border:1px solid #B4C4D6;border-radius:8px;box-shadow:0 4px 12px rgba(30,33,36,0.12);text-align:left;}
+.law-history-layer.on{display:block;}
+.law-history-layer .layer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:6px 8px 12px;border-bottom:1px solid #E1E7EF;}
+.law-history-layer .layer-head .tit{font-size:14px;font-weight:600;line-height:1.5;color:#1E2124;}
+.law-history-layer .btn-history-clear{font-size:14px;line-height:1.5;color:#1D56BC;text-decoration:underline;text-underline-position:under;}
+.law-history-list{display:none;flex-direction:column;gap:4px;max-height:436px;overflow-y:auto;}   /* 10개(40px×10 + 간격 4px×9)까지 노출, 11개부터 스크롤 */
+.law-history-list.on{display:flex;}
+.law-history-list .input-choice{display:flex;flex-shrink:0;height:40px;padding:0 8px;border-radius:6px;}   /* 개수가 늘어도 높이 40px 유지 */
+.law-history-list .input-choice:hover{background:#F4F6F9;}
+.law-history-list .input-choice.on{background:#EFF5FF;box-shadow:inset 0 0 0 1px #D2E0F7;}   /* 체크된 행 */
+.law-history-list .input-choice input{top:10px;left:8px;}
+.law-history-list .input-choice label{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;height:100%;font-size:15px;line-height:1.5;cursor:pointer;}
+.law-history-list .input-choice label .type{font-size:13px;color:#6D7882;}
+/* .law-history-list .input-choice input:checked ~ label .date{font-weight:600;color:#246BEB;} */
 .law-result-panel{display:none;gap:24px;}
 .law-result-panel.on{display:flex;align-items:flex-start;}
 .law-result-list{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px;}
 .law-result-current{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px;}
+/* 가운데 : 선택한 개정이력 (패널에 .is-history 일 때 노출 → 3단) */
+.law-result-history{display:none;flex:1;min-width:0;flex-direction:column;gap:20px;}   /* 3단 모두 동일 너비 */
+.law-result-panel.is-history .law-result-history{display:flex;}
+.law-history-card{display:none;flex-direction:column;flex-shrink:0;background:#fff;border:1px solid #B4C4D6;border-radius:10px;overflow:hidden;}   /* 내용 포맷은 좌측 .law-card 와 동일, 색상은 위 하늘색 + 아래 흰색 */
+.law-history-card .law-card-head,
+.law-history-card .law-card-date{background:#EFF5FF;}
+.law-history-card .law-card-date{margin:0;padding:24px;border-bottom-color:#B8CCF2;}
+.law-history-card .law-card-date .date{color:#1D56BC;}
+.law-history-card.on{display:flex;}
+.law-history-card .law-article .tit{white-space:normal;}
+/* 3단 컬럼 제목 (개정이력 노출 시) */
+.law-col-tit{display:none;position:sticky;top:0;z-index:2;flex-shrink:0;padding-bottom:10px;background:#fff;border-bottom:2px solid #B4C4D6;font-size:16px;font-weight:700;line-height:1.5;color:#1E2124;}
+.law-result-panel.is-history .law-col-tit{display:flex;align-items:center;gap:8px;}
+.law-result-history .law-col-tit{color:#1D56BC;border-bottom-color:#246BEB;}
+.law-col-tit:before{content:'';flex-shrink:0;width:24px;height:24px;margin-top:-1px;background:no-repeat center / contain;}   /* 글자와 위아래 중심 보정 */
+.law-result-list .law-col-tit:before{background-image:url('../images/user/ico-law-past.svg');}
+.law-result-history .law-col-tit:before{background-image:url('../images/user/ico-law-history.svg');}
+.law-result-current .law-col-tit:before{background-image:url('../images/user/ico-law-current.svg');}
 .law-card{display:flex;flex-direction:column;background:#F4F6F9;border:1px solid #B4C4D6;border-radius:10px;box-shadow:0 4px 2px rgba(198,210,226,0.2);}
-.law-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 24px;}
+.law-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 24px;}
 .law-card-head .tit{font-size:17px;font-weight:700;line-height:1.6;color:#000;}
 .law-card-head .tags{display:flex;align-items:center;gap:10px;}
-.law-card-date{margin:24px 24px 0;padding-bottom:32px;border-bottom:1px solid #B4C4D6;text-align:center;}
+.law-card-date{margin:24px 24px 0;padding-bottom:24px;border-bottom:1px solid #B4C4D6;text-align:center;}
 .law-card-date .date{font-size:18px;font-weight:600;line-height:1.5;color:#1E2124;}
 .law-card-date .num{font-size:15px;line-height:1.5;color:#6D7882;}
 .law-card-date .notice{margin-top:16px;font-size:14px;line-height:1.5;color:#D50136;}
@@ -1145,8 +1184,8 @@ header + .data-header{margin-top:60px;}
 .law-card-extra .tit{font-size:16px;font-weight:600;line-height:1.7;color:#1E2124;}
 .law-card-extra .txt{font-size:16px;line-height:1.7;color:#000;}
 .law-card.st-current{background:#fff;border:2px solid #246BEB;box-shadow:none;}
-.law-card.st-current .law-card-date{padding-bottom:24px;}
 .law-card.st-current .law-card-body{gap:32px;padding:24px 40px 40px;}
+.law-result-panel.is-history .law-card.st-current .law-card-body{padding:24px;}   /* 3단일 때 좁은 폭 */
 /* 현행 조문 카드 : [전문개정 …] 이력 글자 검정색 */
 .law-card.st-current .law-article-history{color:#000;}
 
